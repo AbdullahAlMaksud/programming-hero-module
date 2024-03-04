@@ -6,6 +6,8 @@ const loadPhone = async (searchText = '13', isShowAll) => {
     displayPhone(phones, isShowAll);
 }
 
+
+
 const displayPhone = (phones, isShowAll) => {
     // console.log(phones);
 
@@ -31,6 +33,7 @@ const displayPhone = (phones, isShowAll) => {
     }
 
 
+    
     phones.forEach(phone => {
         // console.log(phone);
         //2 Creat a div
@@ -56,21 +59,23 @@ const displayPhone = (phones, isShowAll) => {
     toggleLoadingSpinner(false);
 }
 
+
+
 const handleShowDetails = async (id) =>{
     const res = await fetch (`https://openapi.programming-hero.com/api/phone/${id}`);
     const data = await res.json();
     const phone = data.data
-
     showPhoneDetails(phone);
 
 }
-
 const showPhoneDetails = (phone) =>{
     console.log(phone);
-    //Show the Moda
+    //Show the Modal
     const phoneName = document.getElementById('show-details-phone-name');
     phoneName.innerText = phone.name;
+    
     const showDetailsContainer = document.getElementById('show-details-container');
+
     showDetailsContainer.innerHTML = `
         <img src="${phone.image}" />
         <p><span>Storage: </span>${phone?.mainFeatures?.storage}</p>
@@ -78,6 +83,7 @@ const showPhoneDetails = (phone) =>{
     `
     show_details_modal.showModal()
 }
+
 
 //handle Search Buton
 const handleSearch = (isShowAll) => {
@@ -88,14 +94,7 @@ const handleSearch = (isShowAll) => {
     console.log(searchText);
 }
 
-//Handle Search Recap
-// const searchHandler=()=>{
-//     toggleLoadingSpinner(true);
-//     const searchInput = document.getElementById('search-field-2');
-//     searchText = searchInput.value;
-//     console.log(searchText);
-//     loadPhone(searchText);
-// }
+
 
 const toggleLoadingSpinner = (isLoading) => {
     const loadingSpinner = document.getElementById('loading-spiiner');
@@ -111,4 +110,13 @@ const toggleLoadingSpinner = (isLoading) => {
 const handleShowAll = () => {
     handleSearch(true);
 }
+
+//Handle Search Recap
+// const searchHandler=()=>{
+//     toggleLoadingSpinner(true);
+//     const searchInput = document.getElementById('search-field-2');
+//     searchText = searchInput.value;
+//     console.log(searchText);
+//     loadPhone(searchText);
+// }
 loadPhone();
