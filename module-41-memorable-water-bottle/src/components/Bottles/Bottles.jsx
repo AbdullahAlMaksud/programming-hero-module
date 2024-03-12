@@ -1,33 +1,65 @@
 import { useEffect, useState } from "react";
 import Bottle from "../Bottle/Bottle";
 import './Bottles.css'
+import { addToLS, getStoredCart, removeFromLS } from "../../utilies/localstorage";
+import Cart from "../Cart/Cart";
 
 const Bottles = () => {
-    
+
     const [bottles, setBottles] = useState([]);
     const [cart, setCart] = useState([]);
 
-    useEffect(()=>{
+    useEffect(() => {
         fetch('bottles.json')
-        .then(res=>res.json())
-        .then(data => setBottles(data))
-    },[])
+            .then(res => res.json())
+            .then(data => setBottles(data))
+    }, [])
 
-    const handleAddToCart = bottle =>{
+    //Load Cart From Local Storage
+    useEffect(() => {
+        console.log(bottles.length)
+        if (bottles.length > 0) {
+            const storeCart = getStoredCart();
+            // console.log(storeCart, bottles);
+            const savedCart = [];
+
+            for (const id of storeCart) {
+                console.log(id)
+                const bottle = bottles.find(bottle => bottle.id === id);
+                console.log(bottle)
+                savedCart.push(bottle);
+            }
+
+            console.log('Saved Cart:', savedCart)
+            setCart(savedCart);
+        }
+
+    }, [bottles])
+
+    const handleAddToCart = bottle => {
         const newCart = [...cart, bottle]
         setCart(newCart)
+        addToLS(bottle.id)
+    }
+
+    const handleRemoveFromCart = id => {
+        //Visual Cart Remove
+        const remainingCart = cart.filter(bottle => bottle.id !== id);
+        setCart(remainingCart);
+        //Remove From LS
+        removeFromLS(id);
     }
 
     return (
         <div>
             <h2>Bottles Available: {bottles.length}</h2>
-            <h3>Cart: {cart.length}</h3>
+            <Cart cart={cart} handleRemoveFromCart={handleRemoveFromCart}></Cart>
             <div className="bottle-container">
-            {
-                bottles.map(bottle=><Bottle key={bottle.id} bottle={bottle} handleAddToCart={()=>handleAddToCart(bottle)}></Bottle>)
-            }
+                {
+                    bottles.map(bottle => <Bottle key={bottle.id} bottle={bottle} handleAddToCart={() => handleAddToCart(bottle)}></Bottle>)
+                }
             </div>
-            
+
         </div>
     );
 };
