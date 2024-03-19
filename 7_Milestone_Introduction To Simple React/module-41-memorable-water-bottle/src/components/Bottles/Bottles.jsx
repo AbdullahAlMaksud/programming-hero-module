@@ -38,7 +38,14 @@ const Bottles = () => {
 
     const handleAddToCart = bottle => {
         const newCart = [...cart, bottle]
-        setCart(newCart)
+        setCart(newCart);
+        // if (cart.filter(bottle => bottle.id === id)) {
+        // }
+        // else{
+        //     alert('Dont Duplicate')
+        // }
+
+        // allSeatArray = allSeatArray.filter((item) => item !== seatId);
         addToLS(bottle.id)
     }
 
@@ -50,16 +57,24 @@ const Bottles = () => {
         removeFromLS(id);
     }
 
+    console.log(bottles)
+    console.log("Bottles Type: ", typeof bottles)
+
     return (
         <div>
             <h2>Bottles Available: {bottles.length}</h2>
-            <Cart cart={cart} handleRemoveFromCart={handleRemoveFromCart}></Cart>
-            <div className="bottle-container">
-                {
-                    bottles.map(bottle => <Bottle key={bottle.id} bottle={bottle} handleAddToCart={() => handleAddToCart(bottle)}></Bottle>)
-                }
-            </div>
+            <div className="flex">
 
+                <div className="bottle-container">
+                    {
+                        bottles.map(bottle => <Bottle key={bottle.id} bottle={bottle} handleAddToCart={() => handleAddToCart(bottle)}></Bottle>)
+                    }
+                </div>
+                <div className="w-30">
+                    <Cart cart={cart} handleRemoveFromCart={handleRemoveFromCart}></Cart>
+                </div>
+
+            </div>
         </div>
     );
 };
