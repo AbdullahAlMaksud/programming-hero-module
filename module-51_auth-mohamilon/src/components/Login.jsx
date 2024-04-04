@@ -1,13 +1,37 @@
-import React from 'react';
-import { Link } from 'react-router-dom';
+import React, { useContext } from 'react';
+import { Link, useNavigate } from 'react-router-dom';
+import { AuthContext } from '../provider/AuthProvider';
 
 const Login = () => {
 
-    const handleLogin = e =>{
+    const { signInUser, signInWithGoogle } = useContext(AuthContext);
+    const navigate = useNavigate();
+
+    const handleLogin = e => {
         e.preventDefault();
         const email = e.target.email.value;
         const password = e.target.password.value;
-        console.log(email, password)
+        console.log(email, password);
+
+        signInUser(email, password)
+            .then(result => {
+                console.log(result.user)
+                e.target.reset();
+                navigate('/')
+            })
+            .catch(error => {
+                console.log(error)
+            })
+    }
+
+    const handleGoogleSignIn = ()=>{
+        signInWithGoogle()
+        .then(result =>{
+            console.log(result.user)
+        })
+        .catch(error=>{
+            console.log(error)
+        })
     }
 
     return (
@@ -23,9 +47,9 @@ const Login = () => {
                                 <label className="label">
                                     <span className="label-text">Email</span>
                                 </label>
-                                <input type="email" placeholder="email" 
-                                name='email'
-                                className="input input-bordered" required />
+                                <input type="email" placeholder="email"
+                                    name='email'
+                                    className="input input-bordered" required />
                             </div>
                             <div className="form-control">
                                 <label className="label">
@@ -40,7 +64,9 @@ const Login = () => {
                                 <input className='btn btn-primary' type="submit" value="Log In" />
                             </div>
                         </form>
-                <p className='text-center'>New to this website? Please<span><Link to={'/register'}><button className='btn btn-link'>Register!</button></Link> </span></p>
+                        <p className='text-center'>New to this website? Please<Link to={'/register'}><button className='btn btn-link'>Register!</button></Link></p>
+                        <p><button onClick={handleGoogleSignIn} className='btn btn-ghost'>Google</button></p>
+
                     </div>
 
                 </div>
