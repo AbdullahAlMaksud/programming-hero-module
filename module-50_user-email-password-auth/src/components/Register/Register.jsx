@@ -9,9 +9,9 @@ const Register = () => {
 
     const [success, setSuccess] = useState('')
     const [showPassword, setShowPassword] = useState(false)
+
+
     const handleRegister = e => {
-
-
         e.preventDefault();
         const name = e.target.name.value;
         const email = e.target.email.value;
@@ -24,6 +24,7 @@ const Register = () => {
         setRegisterError('')
         setSuccess('')
 
+        
         console.log(typeof password)
         if (password.length < 6) {
             setRegisterError('PassWord Should be at least 6 character or longer');
@@ -38,6 +39,8 @@ const Register = () => {
             setRegisterError('Please accepts our Terms And Condition!')
             return;
         }
+
+
         //Create User
         createUserWithEmailAndPassword(auth, email, password)
             .then(result => {
